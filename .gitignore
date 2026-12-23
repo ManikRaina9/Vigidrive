@@ -23,3 +23,8 @@ Thumbs.db
 
 # Logs and temporary files
 *.log
+.gradle/
+.kotlin/
+local.properties
+*.jks
+*.keystore

@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.VigiDrive" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#080d18</item>
+        <item name="android:statusBarColor">#080d18</item>
+    </style>
+</resources>

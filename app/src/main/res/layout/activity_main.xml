@@ -1,0 +1,618 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- VigiDrive UI v9 premium (mode cards + 2x2 stats + bottom icon bar),
+     real data only. No fake YOLO boxes / visibility metres / pedestrian distances. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#050b14">
+
+    <ScrollView
+        android:id="@+id/mainScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/controlsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="18dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="130dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="VigiDrive logo"
+                    android:src="@drawable/vigidrive_logo" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="VigiDrive"
+                    android:textColor="#ffffff"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/startButton"
+                    android:layout_width="92dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_pill_off"
+                    android:elevation="6dp"
+                    android:minWidth="0dp"
+                    android:text="OFF ●"
+                    android:textAllCaps="false"
+                    android:textColor="#ffffff"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/statusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_banner"
+                android:elevation="6dp"
+                android:lineSpacingExtra="4dp"
+                android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="18dp" android:paddingBottom="18dp"
+                android:text="⚠  Select mode and press ON"
+                android:textColor="#ffffff"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="● LIVE CAMERA"
+                android:textColor="#cbd5e1"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:id="@+id/previewContainer"
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_preview_frame"
+                android:clipToOutline="true"
+                android:elevation="8dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:padding="24dp"
+                    android:text="📷\nLive feed is floating\nDrag it anywhere • tap it to return here"
+                    android:textAlignment="center"
+                    android:textColor="#8fa3bf"
+                    android:textSize="15sp" />
+
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/preview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Driving Mode"
+                android:textColor="#ffffff"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/modeGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <RadioButton
+                    android:id="@+id/modeHighway"
+                    android:layout_width="match_parent"
+                    android:layout_height="84dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_mode_highway_off"
+                    android:elevation="5dp"
+                    android:lineSpacingExtra="3dp"
+                    android:buttonTint="#ffffff"
+                    android:gravity="center_vertical"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="18dp"
+                    android:text="🛣️  Highway Mode\nLong radar range"
+                    android:textColor="#ffffff"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+                <RadioButton
+                    android:id="@+id/modeAutomatic"
+                    android:layout_width="match_parent"
+                    android:layout_height="84dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_mode_automatic_on"
+                    android:elevation="5dp"
+                    android:lineSpacingExtra="3dp"
+                    android:buttonTint="#ffffff"
+                    android:gravity="center_vertical"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="18dp"
+                    android:text="🔄  Automatic Mode\nSpeed-adaptive range (GPS)"
+                    android:textColor="#ffffff"
+                    android:textSize="18sp"
+                    android:textStyle="bold" android:checked="true" />
+                <RadioButton
+                    android:id="@+id/modeMountain"
+                    android:layout_width="match_parent"
+                    android:layout_height="84dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_mode_mountain_off"
+                    android:elevation="5dp"
+                    android:lineSpacingExtra="3dp"
+                    android:buttonTint="#ffffff"
+                    android:gravity="center_vertical"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="18dp"
+                    android:text="⛰️  Mountain Mode\nShort radar range"
+                    android:textColor="#ffffff"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/detailText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_detail_card"
+                android:elevation="4dp"
+                android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="14dp" android:paddingBottom="14dp"
+                android:text="Alert: SAFE  •  Mode: AUTOMATIC"
+                android:textColor="#e2e8f0"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="112dp"
+                    android:layout_weight="1" android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_card"
+                    android:elevation="5dp"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+                    <TextView android:id="@+id/targetLabelText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="🎯 TARGET • STOP 0 m"
+                        android:textColor="#94a3b8"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/targetValueText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:text="0 m"
+                        android:textColor="#ffffff"
+                        android:textSize="27sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="112dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card"
+                    android:elevation="5dp"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="⏱️ TIME TO COLLISION"
+                        android:textColor="#94a3b8"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/ttcValueText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:text="-"
+                        android:textColor="#ffffff"
+                        android:textSize="27sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="112dp"
+                    android:layout_weight="1" android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_card"
+                    android:elevation="5dp"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="🚗 VEHICLE SPEED"
+                        android:textColor="#94a3b8"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/speedValueText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:text="0 km/h"
+                        android:textColor="#ffffff"
+                        android:textSize="27sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="112dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card"
+                    android:elevation="5dp"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="⚡ INFERENCE"
+                        android:textColor="#94a3b8"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/inferenceValueText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:text="- ms"
+                        android:textColor="#ffffff"
+                        android:textSize="27sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="Detection  •  Fog model  •  Radar alerts  •  Voice ON"
+                android:textColor="#94a3b8"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Floating draggable mini live feed, default top-right -->
+    <FrameLayout
+        android:id="@+id/floatingPreviewContainer"
+        android:layout_width="156dp"
+        android:layout_height="114dp"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="84dp"
+        android:background="@drawable/bg_floating_frame"
+        android:clipToOutline="true"
+        android:elevation="16dp"
+        android:padding="3dp"
+        android:visibility="gone" />
+
+    <!-- Fixed bottom 4-option bar (concept bottom row) -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_bottom_bar"
+        android:elevation="14dp"
+        android:orientation="horizontal"
+        android:padding="8dp">
+        <Button
+            android:id="@+id/drivingViewButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:minWidth="0dp"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:layout_height="62dp"
+            android:text="🖥️\nDriving"
+            android:textColor="#ffffff"
+            android:textSize="12sp" />
+        <Button
+            android:id="@+id/simButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:minWidth="0dp"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:layout_height="62dp"
+            android:text="📡\nSimulate"
+            android:textColor="#ffffff"
+            android:textSize="12sp" />
+        <Button
+            android:id="@+id/galleryButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:minWidth="0dp"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:layout_height="62dp"
+            android:text="🖼️\nClassify"
+            android:textColor="#ffffff"
+            android:textSize="12sp" />
+        <Button
+            android:id="@+id/customizeButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:minWidth="0dp"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:layout_height="62dp"
+            android:text="⚙️\nCustomize"
+            android:textColor="#ffffff"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/miniStatusText"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#050b14"
+        android:gravity="center"
+        android:padding="12dp"
+        android:text="VigiDrive"
+        android:textColor="#ffffff"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Driving view: full-screen colour by fog state, mini camera top-right,
+         exit top-left returns to controls WITHOUT stopping radar. -->
+    <FrameLayout
+        android:id="@+id/drivingOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_mode_mountain_off"
+                    android:elevation="5dp"
+                    android:lineSpacingExtra="3dp"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/exitDrivingButton"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:layout_gravity="top|start"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_circle_btn"
+            android:elevation="10dp"
+            android:minWidth="0dp"
+            android:textAllCaps="false"
+            android:text="✕"
+            android:textColor="#ffffff"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <FrameLayout
+            android:id="@+id/miniPreviewContainer"
+            android:layout_width="156dp"
+            android:layout_height="114dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_floating_frame"
+            android:clipToOutline="true"
+            android:elevation="12dp"
+            android:padding="3dp" />
+
+        <TextView
+            android:id="@+id/drivingStatusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="VigiDrive"
+            android:textColor="#ffffff"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:gravity="center"
+            android:padding="20dp"
+            android:text="✕ exits this view only — radar keeps running"
+            android:textColor="#ffffff"
+            android:textSize="15sp" />
+    </FrameLayout>
+
+    <!-- Customize page: manual radar override + preferences -->
+    <ScrollView
+        android:id="@+id/customizeOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_customize"
+        android:scrollbars="none"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/customizeBackButton"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_circle_btn"
+                    android:elevation="8dp"
+                    android:minWidth="0dp"
+                    android:textAllCaps="false"
+                    android:text="←"
+                    android:textColor="#ffffff"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="Customize"
+                    android:textColor="#ffffff"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="📡  Radar control"
+                android:textColor="#ffffff"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/manualStatusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Auto — fog detection decides"
+                android:textColor="#cbd5e1"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/manualAutoButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_btn_primary"
+                    android:minWidth="0dp"
+                    android:textAllCaps="false"
+                    android:padding="14dp"
+                    android:text="AUTO"
+                    android:textColor="#ffffff"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/manualOnButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_btn_success"
+                    android:minWidth="0dp"
+                    android:textAllCaps="false"
+                    android:padding="14dp"
+                    android:text="RADAR ON"
+                    android:textColor="#ffffff"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/manualOffButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_btn_danger"
+                    android:minWidth="0dp"
+                    android:textAllCaps="false"
+                    android:padding="14dp"
+                    android:text="RADAR OFF"
+                    android:textColor="#ffffff"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Manual ON/OFF overrides fog detection until you tap AUTO. Press system ON first."
+                android:textColor="#94a3b8"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/voiceToggleButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:background="@drawable/bg_btn_neutral"
+                android:elevation="5dp"
+                android:textAllCaps="false"
+                android:padding="14dp"
+                android:text="Voice alerts: ON"
+                android:textColor="#ffffff"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/autoDrivingToggleButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_btn_neutral"
+                android:elevation="5dp"
+                android:textAllCaps="false"
+                android:padding="14dp"
+                android:text="Auto driving view in dense fog: ON"
+                android:textColor="#ffffff"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
